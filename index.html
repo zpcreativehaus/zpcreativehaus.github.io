@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoë Paige Creative Haus</title>
+<meta name="description" content="Zoë Paige Creative Haus: event planning, hospitality and travel content, hosted with intention, designed with care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --plum:#5b2a3d; --cream:#f3ead9; --navy:#1f2a44; --paper:#efe6d6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; line-height:1.6; color:var(--navy); background:var(--cream); }
+  a { color:var(--plum); }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:var(--cream); border-bottom:1px solid rgba(91,42,61,0.15); }
+  .mark { font-family:'Monsieur La Doulaise',cursive; font-size:2rem; color:var(--plum); text-decoration:none; }
+  .nav-links a { font-family:'Special Elite',monospace; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--navy); text-decoration:none; margin-left:1.5rem; }
+  .hero { position:relative; min-height:88vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:4rem 1.5rem; color:var(--cream); overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; z-index:-2; }
+  .hero::before { content:""; position:absolute; inset:0; background:rgba(31,42,68,0.55); z-index:-1; }
+  .hero .name { font-family:'Monsieur La Doulaise',cursive; font-size:clamp(4rem,12vw,8rem); line-height:1; }
+  .hero .label { color:var(--cream); }
+  .hero .tagline { font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); margin:1.5rem 0 2.5rem; }
+  .btn { display:inline-block; padding:0.9rem 2.2rem; background:var(--plum); color:var(--cream); font-family:'Special Elite',monospace; letter-spacing:0.1em; text-transform:uppercase; font-size:0.85rem; text-decoration:none; border:1px solid var(--plum); }
+  .btn:hover { background:transparent; color:var(--plum); }
+  .hero .btn { background:var(--cream); color:var(--plum); border-color:var(--cream); }
+  .hero .btn:hover { background:transparent; color:var(--cream); }
+  section { padding:5rem 1.5rem; max-width:960px; margin:0 auto; }
+  .label { font-family:'Special Elite',monospace; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--plum); }
+  h2 { font-weight:600; font-size:clamp(2rem,4vw,2.6rem); margin:0.5rem 0 1rem; color:var(--navy); }
+  .about { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:3rem; align-items:center; }
+  .frame { aspect-ratio:4/5; background:rgba(91,42,61,0.08); overflow:hidden; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2rem; margin-top:2rem; }
+  .card { background:var(--paper); padding:2rem; border-top:3px solid var(--plum); }
+  .card h3 { font-weight:600; font-size:1.4rem; margin-bottom:0.5rem; }
+  .photo { aspect-ratio:4/3; background:rgba(91,42,61,0.08); margin-bottom:1.25rem; overflow:hidden; }
+  .status { display:inline-block; font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); border:1px solid var(--plum); padding:0.2rem 0.6rem; margin-bottom:0.75rem; }
+  .past { background:var(--paper); }
+  .past .card { background:var(--cream); border-top:1px dashed var(--plum); }
+  .contact { text-align:center; background:var(--navy); color:var(--cream); }
+  .contact h2 { color:var(--cream); }
+  .contact a { color:var(--cream); }
+  footer { text-align:center; padding:2rem 1rem; font-family:'Special Elite',monospace; font-size:0.75rem; letter-spacing:0.1em; background:var(--navy); color:rgba(243,234,217,0.6); }
+  @media (max-width:640px) { nav { flex-direction:column; gap:0.5rem; } .nav-links a { margin:0 0.75rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="mark" href="#top">Zoë Paige</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#events">Experiences</a>
+    <a href="#content">Content</a>
+    <a href="#past">Past</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="images/cover-tablescape.png" alt="Candlelit dinner table set with flowers, fruit, cheese boards and a cake under a crystal chandelier"></div>
+  <div class="name">Zoë Paige</div>
+  <p class="label" style="margin-top:1rem;">Creative Haus</p>
+  <p class="tagline">Hosted with intention, designed with care.</p>
+  <a class="btn" href="https://calendly.com/zoepharrison" target="_blank" rel="noopener">Book me</a>
+</header>
+
+<section id="about">
+  <div class="about">
+    <div class="frame"><img src="images/headshot.jpg" alt="Zoë Paige in a grey blazer"></div>
+    <div>
+      <p class="label">About</p>
+      <h2>Hi, I'm Zoë.</h2>
+      <p>I plan and host gatherings, and I make content for the people and places that host them. I bring an artist's eye to every detail, from the table to the photos afterward.</p>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <p class="label">Client partnerships</p>
+  <h2>Events I've planned for brands</h2>
+  <div class="grid">
+    <div class="card"><div class="photo"><img src="images/good-chemistry.png" alt="Good Chemistry: A Women in STEM Social flyer for Hot Girl Pharma"></div><h3>Good Chemistry</h3><p>A Women in STEM social with Hot Girl Pharma, held at Unscripted Spaces in La Jolla.</p></div>
+  </div>
+  <p class="label" style="margin-top:4rem;">Independent ventures</p>
+  <h2>Projects I started</h2>
+  <div class="grid">
+    <div class="card"><div class="photo"><img src="images/calliope-logo.png" alt="Calliope Social Club logo, pink plaid and lace"></div><h3>Calliope Social Club</h3><p>A book club and social night, formerly Conversations &amp; Cocktails. Flyer design by me.</p></div>
+  </div>
+</section>
+
+<section id="content" class="past">
+  <p class="label">Hospitality &amp; travel content</p>
+  <h2>Photos and UGC for hotels and travel brands</h2>
+  <p>Hotel stays, travel, and lifestyle content shot to make a place feel like somewhere you want to be.</p>
+  <div class="grid">
+    <div class="card"><div class="photo"><img src="images/content-1.jpg" alt="Hotel courtyard with red chairs"></div><p>Courtyard and lounge spaces</p></div>
+    <div class="card"><div class="photo"><img src="images/content-2.jpg" alt="Tufted chaise under warm wall lights"></div><p>Interiors and details</p></div>
+    <div class="card"><div class="photo"><img src="images/content-3.jpg" alt="Sunset over palm trees"></div><p>Sunsets and views</p></div>
+  </div>
+</section>
+
+<section class="past" id="past">
+  <p class="label">Past chapters</p>
+  <h2>Where it started</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="status">Completed</span>
+      <h3>Parafunelia Collective</h3>
+      <p><em>Art and live music shows, maker markets, and film screenings across San Diego.</em></p>
+      <p>A collective of creatives built to share their work and grow a community of fellow artists.</p>
+    </div>
+    <div class="card">
+      <span class="status">Paused</span>
+      <h3>R!OT Art Co.</h3>
+      <p><em>Creative magazine and gallery shows, run with one partner.</em></p>
+      <p>Gallery art shows and a magazine in progress. A student coalition funded by the San Diego Museum of Art is on hold for now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="label" style="color:rgba(243,234,217,0.7);">Say hello</p>
+  <h2>Let's plan something</h2>
+  <p><a href="mailto:zoepharrison@gmail.com">zoepharrison@gmail.com</a></p>
+  <p style="margin-top:1.5rem;"><a class="btn" href="https://calendly.com/zoepharrison" target="_blank" rel="noopener">Book a call</a></p>
+</section>
+
+<footer>© 2026 Zoë Paige Creative Haus</footer>
+
+</body>
+</html>
