@@ -9,25 +9,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --plum:#5b2a3d; --cream:#f3ead9; --navy:#1f2a44; --paper:#efe6d6; }
+  :root { --plum:#5b2a3d; --cream:#f3ead9; --navy:#1f2a44; --paper:#efe6d6; --herb:#5d6b4a; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
   body { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; line-height:1.6; color:var(--navy); background:var(--cream); }
   a { color:var(--plum); }
   img { display:block; width:100%; height:100%; object-fit:cover; }
-  nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:var(--cream); border-bottom:1px solid rgba(91,42,61,0.15); }
-  .mark { font-family:'Monsieur La Doulaise',cursive; font-size:2rem; color:var(--plum); text-decoration:none; }
-  .nav-links a { font-family:'Special Elite',monospace; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--navy); text-decoration:none; margin-left:1.5rem; }
-  .hero { position:relative; min-height:88vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:4rem 1.5rem; color:var(--cream); overflow:hidden; }
-  .hero-bg { position:absolute; inset:0; z-index:-2; }
-  .hero::before { content:""; position:absolute; inset:0; background:rgba(31,42,68,0.55); z-index:-1; }
-  .hero .name { font-family:'Monsieur La Doulaise',cursive; font-size:clamp(4rem,12vw,8rem); line-height:1; }
-  .hero .label { color:var(--cream); }
-  .hero .tagline { font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); margin:1.5rem 0 2.5rem; }
+
+  /* Nav: plum crocodile texture, cream type */
+  nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#5b2a3d url('images/croc-texture.jpg') center/cover; border-bottom:1px solid rgba(243,234,217,0.2); box-shadow:0 2px 12px rgba(0,0,0,0.25); }
+  .mark { font-family:'Monsieur La Doulaise',cursive; font-size:2rem; color:var(--cream); text-decoration:none; text-shadow:0 1px 2px rgba(0,0,0,0.5); }
+  .nav-links a { font-family:'Special Elite',monospace; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--cream); text-decoration:none; margin-left:1.5rem; text-shadow:0 1px 2px rgba(0,0,0,0.5); }
+
+  /* Hero: embossed chrome plate */
+  .hero { position:relative; min-height:88vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:4rem 1.5rem; overflow:hidden; color:var(--navy);
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(160deg, #e9eaee 0%, #9a9ea8 30%, #f4f5f8 48%, #80858f 66%, #d8dae0 84%, #9095a0 100%); }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(92deg, rgba(255,255,255,0.05) 0 2px, rgba(0,0,0,0.03) 2px 4px); }
+  .hero > * { position:relative; z-index:1; }
+  .hero .name { font-family:'Monsieur La Doulaise',cursive; font-size:clamp(4rem,11vw,7.5rem); line-height:1; color:transparent;
+    background:linear-gradient(180deg,#ffffff 0%,#c4c8d0 30%,#6d727d 48%,#eef0f4 58%,#9da2ac 80%,#ffffff 100%); -webkit-background-clip:text; background-clip:text;
+    filter:drop-shadow(1px 1px 0 rgba(255,255,255,0.9)) drop-shadow(-1px -1px 0 rgba(0,0,0,0.45)) drop-shadow(0 5px 8px rgba(0,0,0,0.28)); }
+  .hero .label { color:#4b4f59; text-shadow:0 1px 0 rgba(255,255,255,0.8); margin-top:0.5rem; }
+  .hero .tagline { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); color:var(--navy); min-height:2.2em; margin:1.5rem 0 2rem; text-shadow:0 1px 0 rgba(255,255,255,0.7); }
+  .tagline .caret { display:inline-block; width:2px; height:1em; background:var(--navy); margin-left:2px; vertical-align:-0.15em; animation:blink 0.9s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .hero .btn { background:var(--plum); color:var(--cream); border-color:var(--plum); }
+  .hero .btn:hover { background:transparent; color:var(--plum); }
+
   .btn { display:inline-block; padding:0.9rem 2.2rem; background:var(--plum); color:var(--cream); font-family:'Special Elite',monospace; letter-spacing:0.1em; text-transform:uppercase; font-size:0.85rem; text-decoration:none; border:1px solid var(--plum); }
   .btn:hover { background:transparent; color:var(--plum); }
-  .hero .btn { background:var(--cream); color:var(--plum); border-color:var(--cream); }
-  .hero .btn:hover { background:transparent; color:var(--cream); }
   section { padding:5rem 1.5rem; max-width:960px; margin:0 auto; }
   .label { font-family:'Special Elite',monospace; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--plum); }
   h2 { font-weight:600; font-size:clamp(2rem,4vw,2.6rem); margin:0.5rem 0 1rem; color:var(--navy); }
@@ -37,14 +50,45 @@
   .card { background:var(--paper); padding:2rem; border-top:3px solid var(--plum); }
   .card h3 { font-weight:600; font-size:1.4rem; margin-bottom:0.5rem; }
   .photo { aspect-ratio:4/3; background:rgba(91,42,61,0.08); margin-bottom:1.25rem; overflow:hidden; }
+  .photo + .photo { margin-top:-0.5rem; }
   .status { display:inline-block; font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); border:1px solid var(--plum); padding:0.2rem 0.6rem; margin-bottom:0.75rem; }
-  .past { background:var(--paper); }
+  .past { background:var(--paper); max-width:none; }
+  .past > * { max-width:960px; margin-left:auto; margin-right:auto; }
   .past .card { background:var(--cream); border-top:1px dashed var(--plum); }
-  .contact { text-align:center; background:var(--navy); color:var(--cream); }
+  .contact { text-align:center; background:var(--navy); color:var(--cream); max-width:none; }
+  .contact > * { max-width:960px; margin-left:auto; margin-right:auto; }
   .contact h2 { color:var(--cream); }
   .contact a { color:var(--cream); }
   footer { text-align:center; padding:2rem 1rem; font-family:'Special Elite',monospace; font-size:0.75rem; letter-spacing:0.1em; background:var(--navy); color:rgba(243,234,217,0.6); }
-  @media (max-width:640px) { nav { flex-direction:column; gap:0.5rem; } .nav-links a { margin:0 0.75rem; } }
+
+  /* Content intro */
+  .intro { max-width:680px; margin-top:1rem; font-size:1.2rem; }
+
+  /* Guest Book */
+  .guestbook { max-width:none; background:var(--cream); }
+  .guestbook > * { max-width:960px; margin-left:auto; margin-right:auto; }
+  .gb-frame { border:1px solid var(--plum); outline:1px solid var(--plum); outline-offset:-10px; padding:3.5rem 2.5rem; background:radial-gradient(ellipse at center, #f7f0e2 0%, #efe6d6 70%, #e6dcc8 100%); }
+  .gb-title { font-family:'Monsieur La Doulaise',cursive; font-size:clamp(3.5rem,8vw,5.5rem); line-height:1.1; color:var(--plum); text-align:center; }
+  .gb-sub { text-align:center; font-style:italic; margin-top:0.25rem; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; text-align:center; margin:2.5rem 0 1.5rem; border-top:1px solid rgba(91,42,61,0.3); border-bottom:1px solid rgba(91,42,61,0.3); padding:1.5rem 0; }
+  .stats strong { display:block; font-family:'Cormorant Garamond',Georgia,serif; font-size:2.4rem; font-weight:600; color:var(--navy); line-height:1.1; }
+  .stats span { font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--plum); }
+  .press { text-align:center; font-family:'Special Elite',monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--herb); margin-bottom:3rem; }
+  .entry { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; align-items:center; margin-bottom:3rem; }
+  .entry-photo { aspect-ratio:4/3; background:#4a2131; padding:0.75rem; box-shadow:0 6px 18px rgba(0,0,0,0.15); }
+  .entry-photo .slot { width:100%; height:100%; display:flex; align-items:center; justify-content:center; border:1px dashed rgba(243,234,217,0.5); color:rgba(243,234,217,0.7); font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; }
+  .entry-photo img { width:100%; height:100%; object-fit:cover; }
+  .entry-note { font-family:'Monsieur La Doulaise',cursive; font-size:1.9rem; line-height:1.35; color:var(--navy); }
+  .entry-note .by { display:block; font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--plum); margin-top:1rem; line-height:1.6; }
+  .placeholder { font-family:'Special Elite',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--herb); }
+  .gb-cta { text-align:center; margin-top:1rem; }
+
+  /* Google Form intake */
+  .intake { background:var(--paper); padding:2.5rem; border-top:3px solid var(--plum); margin-top:3rem; }
+  .intake-slot { min-height:420px; display:flex; align-items:center; justify-content:center; border:1px dashed var(--plum); color:var(--plum); font-family:'Special Elite',monospace; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; text-align:center; padding:2rem; }
+
+  @media (max-width:640px) { nav { flex-direction:column; gap:0.5rem; } .nav-links a { margin:0 0.75rem; } .gb-frame { padding:2.5rem 1.25rem; } }
+  @media (prefers-reduced-motion: reduce) { .tagline .caret { animation:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
@@ -55,16 +99,16 @@
     <a href="#about">About</a>
     <a href="#events">Experiences</a>
     <a href="#content">Content</a>
-    <a href="#past">Past</a>
+    <a href="#guestbook">Guest Book</a>
+    <a href="#past">Archive</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-bg"><img src="images/cover-tablescape.png" alt="Candlelit dinner table set with flowers, fruit, cheese boards and a cake under a crystal chandelier"></div>
   <div class="name">Zoë Paige</div>
-  <p class="label" style="margin-top:1rem;">Creative Haus</p>
-  <p class="tagline">Hosted with intention, designed with care.</p>
+  <p class="label">Creative Haus</p>
+  <p class="tagline" id="tagline" aria-label="Hosted with intention, designed with care."><span class="typed"></span><span class="caret" aria-hidden="true"></span></p>
   <a class="btn" href="https://calendly.com/zoepharrison" target="_blank" rel="noopener">Book me</a>
 </header>
 
@@ -83,7 +127,12 @@
   <p class="label">Client partnerships</p>
   <h2>Events I've planned for brands</h2>
   <div class="grid">
-    <div class="card"><div class="photo"><img src="images/good-chemistry.png" alt="Good Chemistry: A Women in STEM Social flyer for Hot Girl Pharma"></div><h3>Good Chemistry</h3><p>A Women in STEM social with Hot Girl Pharma, held at Unscripted Spaces in La Jolla.</p></div>
+    <div class="card">
+      <div class="photo"><img src="images/cover-tablescape.png" alt="Candlelit dinner table set with flowers, fruit, cheese boards and a cake under a crystal chandelier"></div>
+      <div class="photo"><img src="images/good-chemistry.png" alt="Good Chemistry: A Women in STEM Social flyer for Hot Girl Pharma"></div>
+      <h3>Good Chemistry</h3>
+      <p>A Women in STEM social with Hot Girl Pharma, held at Unscripted Spaces in La Jolla.</p>
+    </div>
   </div>
   <p class="label" style="margin-top:4rem;">Independent ventures</p>
   <h2>Projects I started</h2>
@@ -93,9 +142,9 @@
 </section>
 
 <section id="content" class="past">
-  <p class="label">Hospitality &amp; travel content</p>
+  <p class="label">Media &amp; creative direction</p>
   <h2>Photos and UGC for hotels and travel brands</h2>
-  <p>Hotel stays, travel, and lifestyle content shot to make a place feel like somewhere you want to be.</p>
+  <p class="intro">I build media strategies that turn one evening into content people keep coming back to. Every frame starts with an artist's eye: the light, the texture, the small detail that makes a space feel lived in. Now I'm looking to bring those visions to life through UGC partnerships, with an emphasis on travel and lifestyle brands.</p>
   <div class="grid">
     <div class="card"><div class="photo"><img src="images/content-1.jpg" alt="Hotel courtyard with red chairs"></div><p>Courtyard and lounge spaces</p></div>
     <div class="card"><div class="photo"><img src="images/content-2.jpg" alt="Tufted chaise under warm wall lights"></div><p>Interiors and details</p></div>
@@ -103,9 +152,42 @@
   </div>
 </section>
 
+<section id="guestbook" class="guestbook">
+  <div class="gb-frame">
+    <p class="label" style="text-align:center;">Guest book</p>
+    <h2 class="gb-title">The Guest Book</h2>
+    <p class="gb-sub">Kind words from the people who have been in the room.</p>
+
+    <div class="stats">
+      <div><strong>15+</strong><span>Events</span></div>
+      <div><strong>$18K+</strong><span>Revenue</span></div>
+      <div><strong>1,000+</strong><span>Guests</span></div>
+    </div>
+    <p class="press">Featured in La Jolla Light &middot; KRC &middot; San Diego Voyager</p>
+
+    <div class="entry">
+      <div class="entry-photo"><div class="slot">Event photo</div></div>
+      <div class="entry-note">
+        "[Guest message goes here]"
+        <span class="by">[Name], [Calliope Social Club member]</span>
+        <span class="placeholder">Placeholder. Add a real message with the guest's permission.</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-note">
+        "[Guest message goes here]"
+        <span class="by">[Name], [Event or client]</span>
+        <span class="placeholder">Placeholder. Add a real message with the guest's permission.</span>
+      </div>
+      <div class="entry-photo"><div class="slot">Event photo</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="past" id="past">
-  <p class="label">Past chapters</p>
-  <h2>Where it started</h2>
+  <p class="label">Archive</p>
+  <h2>Past ventures</h2>
   <div class="grid">
     <div class="card">
       <span class="status">Completed</span>
@@ -127,9 +209,27 @@
   <h2>Let's plan something</h2>
   <p><a href="mailto:zoepharrison@gmail.com">zoepharrison@gmail.com</a></p>
   <p style="margin-top:1.5rem;"><a class="btn" href="https://calendly.com/zoepharrison" target="_blank" rel="noopener">Book a call</a></p>
+  <div class="intake">
+    <p class="label">Tell me about your event</p>
+    <div class="intake-slot" style="margin-top:1rem;">Google Form intake: link coming soon</div>
+  </div>
 </section>
 
 <footer>© 2026 Zoë Paige Creative Haus</footer>
+
+<script>
+  (function () {
+    var text = "Hosted with intention, designed with care.";
+    var el = document.querySelector('#tagline .typed');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; return; }
+    var i = 0;
+    function step() {
+      el.textContent = text.slice(0, i);
+      if (i < text.length) { i++; setTimeout(step, 55); }
+    }
+    setTimeout(step, 800);
+  })();
+</script>
 
 </body>
 </html>
